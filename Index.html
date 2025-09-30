@@ -1,0 +1,532 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olga Tsvetkova - Custom Pet Portraits | Handmade Animal Art</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        ul {
+            list-style: none;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: background 0.3s ease;
+        }
+        nav.scrolled {
+            background: rgba(255, 255, 255, 1);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #8B4513;
+        }
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+        }
+        .nav-menu a {
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+        .nav-menu a:hover {
+            background: #F4E4BC;
+            transform: translateY(-2px);
+        }
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: #333;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            background: linear-gradient(rgba(139, 69, 19, 0.7), rgba(139, 69, 19, 0.7)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><rect fill="%23f0e6d2" width="1000" height="1000"/><circle fill="%23d2b48c" cx="200" cy="300" r="100"/><circle fill="%23a0522d" cx="800" cy="700" r="150"/><path fill="%238B4513" d="M100 900 Q500 800 900 900"/></svg>') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        .cta-btn {
+            padding: 1rem 2rem;
+            background: #DAA520;
+            color: white;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+        .cta-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(218, 165, 32, 0.4);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #8B4513;
+        }
+
+        /* About Section */
+        #about {
+            background: #F8F1E9;
+        }
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        .about-text p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+        .about-image {
+            text-align: center;
+        }
+        .about-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Portfolio Section */
+        #portfolio {
+            background: white;
+        }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+        }
+        .portfolio-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(139, 69, 19, 0.8);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        /* Order Section */
+        #order {
+            background: #F8F1E9;
+            text-align: center;
+        }
+        .order-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .step {
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        .step:hover {
+            transform: translateY(-5px);
+        }
+        .step h3 {
+            color: #8B4513;
+            margin-bottom: 1rem;
+        }
+        .order-form {
+            max-width: 600px;
+            margin: 3rem auto 0;
+            display: grid;
+            gap: 1rem;
+        }
+        .order-form input, .order-form select, .order-form textarea {
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            transition: border 0.3s ease;
+        }
+        .order-form input:focus, .order-form select:focus, .order-form textarea:focus {
+            border-color: #8B4513;
+            outline: none;
+        }
+        .order-form button {
+            padding: 1rem;
+            background: #8B4513;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .order-form button:hover {
+            background: #A0522D;
+        }
+
+        /* Contact Section */
+        #contact {
+            background: white;
+            text-align: center;
+        }
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .contact-item {
+            padding: 2rem;
+            background: #F8F1E9;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+        .contact-item:hover {
+            transform: translateY(-5px);
+        }
+        .contact-item h3 {
+            color: #8B4513;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #8B4513;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            }
+            .nav-menu.active {
+                display: flex;
+            }
+            .menu-toggle {
+                display: flex;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                font-size: 1.2rem;
+            }
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            section {
+                padding: 3rem 1rem;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Olga Tsvetkova Art</div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#order">Order</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="menu-toggle" id="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <h1>Capture the Soul of Your Pet</h1>
+        <p>Handcrafted Animal Portraits from Your Photos – Pastel, Pencil & Oil</p>
+        <a href="#order" class="cta-btn">Order Your Portrait Now</a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="fade-in">
+        <h2>About Me</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Hi, I'm Olga Tsvetkova, a passionate pet portrait artist based in Montenegro. Since childhood, I've been enchanted by the world of art, and my degree in art has only deepened that love. For years, I hesitated to turn my passion into a profession, fearing there might not be an audience for my work.</p>
+                <p>But with the unwavering support of my husband Vladimir, I took the leap. Today, I'm thrilled to share my art with pet lovers worldwide through social media and custom commissions. Each portrait I create is more than just a drawing—it's a heartfelt tribute to the unique personality and soul of your beloved animal companion.</p>
+                <p>Working with pastel, pencil, and oil, I transform your photos into timeless pieces of art, perfect for gifting or cherishing memories.</p>
+            </div>
+            <div class="about-image">
+                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><rect fill='%23f0e6d2' width='400' height='400'/><circle fill='%23d2b48c' cx='200' cy='150' r='80'/><path fill='%238B4513' d='M100 250 Q200 300 300 250'/></svg>" alt="Olga Tsvetkova">
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="fade-in">
+        <h2>My Works</h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect fill='%23f0e6d2' width='400' height='300'/><circle fill='%23a0522d' cx='200' cy='150' r='100'/></svg>" alt="Pastel Portrait">
+                <div class="portfolio-overlay">
+                    <h3>Pastel Drawing</h3>
+                    <p>Soft and vibrant pastel captures the gentle essence.</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect fill='%23e6d2b4' width='400' height='300'/><path fill='%23333333' d='M0 0 L400 300 M400 0 L0 300'/></svg>" alt="Pencil Portrait">
+                <div class="portfolio-overlay">
+                    <h3>Pencil Sketch</h3>
+                    <p>Detailed pencil work highlighting intricate features.</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><circle fill='%23FF4500' cx='200' cy='150' r='100'/></svg>" alt="Oil Painting">
+                <div class="portfolio-overlay">
+                    <h3>Oil on Canvas</h3>
+                    <p>Rich oil colors bringing depth and emotion.</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect fill='%23d2b48c' width='400' height='300'/><circle fill='%23FFD700' cx='200' cy='150' r='80'/></svg>" alt="Dry Brush Portrait">
+                <div class="portfolio-overlay">
+                    <h3>Dry Brush Technique</h3>
+                    <p>Textured dry brush for a unique artistic touch.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Section -->
+    <section id="order" class="fade-in">
+        <h2>Place Your Order</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">Start from €80 for drawings or €220 for paintings. Worldwide shipping available. No deposit required – pay after approval!</p>
+        <div class="order-steps">
+            <div class="step">
+                <h3>1. Send Your Photo</h3>
+                <p>Upload a clear photo of your pet.</p>
+            </div>
+            <div class="step">
+                <h3>2. Choose Technique & Size</h3>
+                <p>Select pastel, pencil, oil, and dimensions.</p>
+            </div>
+            <div class="step">
+                <h3>3. Receive Your Artwork</h3>
+                <p>I'll create and ship it securely worldwide.</p>
+            </div>
+        </div>
+        <form class="order-form">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Upload photo link or description" rows="4" required></textarea>
+            <select required>
+                <option value="">Select Technique</option>
+                <option value="pastel">Pastel</option>
+                <option value="pencil">Pencil</option>
+                <option value="oil">Oil</option>
+            </select>
+            <input type="text" placeholder="Preferred Size (e.g., A4)" required>
+            <button type="submit">Submit Order</button>
+        </form>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="fade-in">
+        <h2>Contact Me</h2>
+        <p style="text-align: center; margin-bottom: 3rem;">Ready to bring your pet's portrait to life? Get in touch!</p>
+        <div class="contact-info">
+            <div class="contact-item">
+                <h3>Email</h3>
+                <p>olga.tsvetkova.art@gmail.com</p>
+            </div>
+            <div class="contact-item">
+                <h3>Social Media</h3>
+                <p>Follow me on Instagram @olga_tsvetkova_art</p>
+            </div>
+            <div class="contact-item">
+                <h3>Location</h3>
+                <p>Montenegro – Shipping Worldwide</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Olga Tsvetkova. All rights reserved. | Custom Pet Portraits with Love</p>
+    </footer>
+
+    <script>
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            document.querySelector('nav').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Fade In on Scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Form Submission (Placeholder)
+        document.querySelector('.order-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you! Your order has been submitted. I\'ll contact you soon.');
+        });
+    </script>
+</body>
+</html>
+```
